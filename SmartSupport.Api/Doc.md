@@ -23,6 +23,9 @@ dotnet sln add SmartSupport.Api/SmartSupport.Api.csproj
 cd SmartSupport.Api
 
 تقدر تحذف ملفات المثال الافتراضي WeatherForecast لو موجودة.
+
+-------------------------------------------
+
 Step 3 — Project Structure
 هنبدأ بمشروع واحد بسيط.
 SmartSupport/
@@ -48,3 +51,23 @@ SmartSupport/
     ├── Program.cs
     ├── appsettings.json
     └── SmartSupport.Api.csproj
+
+-------------------------------------------------------
+
+Step 4 — Configure OpenAI
+افتح ملف appsettings.json.
+{
+  "OpenAI": {
+    "BaseUrl": "https://api.openai.com/v1/", // رابط واجهة برمجة التطبيقات  
+    "Model": "gpt-6.3-astra", // استخدم أحدث نموذج متاح
+    "MaxOutputTokens": 1500, // عدد الكلمات المسموح بها في الرد, حد أقصى للـ Output Tokens، ويشمل Reasoning Tokens في النماذج الاستدلالية، وبالتالي ممكن الإجابة الظاهرة تكون أقصر من القيمة دي.
+    "TimeoutSeconds": 90 // أقصى مدة هنسمح بيها للـ HTTP Request في التجربة الأولى.
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*"
+}
