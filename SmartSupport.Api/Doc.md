@@ -97,3 +97,82 @@ Step 8 — Create Service Interface
 Step 9 — Create  OpenAI Service Interface & Implement OpenAI Service
 
 Step 10 — Configure Dependency Injection in Program.cs
+
+Step 11 — Create Chat Controller in Controllers folder
+
+Step 12 — Build & Run
+
+داخل Folder المشروع:
+dotnet restore
+
+dotnet build
+
+بعدها:
+dotnet run
+
+هيظهر عنوان مشابه للتالي، والـ Port ممكن يختلف عندك.
+Now listening on: https://localhost:7201
+
+
+13. First Test
+افتح Postman.
+HTTP Method
+POST https://localhost:7201/api/chat
+
+Request Body
+{
+  "message": "مساء الخير، ممكن تساعدني؟"
+}
+
+Expected Response
+مثال توضيحي للنتيجة المتوقعة، وأعداد الـ Tokens هنا افتراضية.
+{
+  "answer": "مساء النور، أكيد أقدر أساعد حضرتك. ممكن أعرف محتاج مساعدة في إيه؟",
+  "model": "gpt-6.3-astra",
+  "inputTokens": 105,
+  "outputTokens": 42,
+  "totalTokens": 147
+}
+
+14. Second Test — اكتشاف حدود النظام الحالي
+جرب تبعت الرسالة دي.
+{
+  "message": "الأوردر رقم 1002 وصل لفين؟"
+}
+
+Expected Response
+{
+  "answer": "للأسف لا أملك حاليًا إمكانية الوصول إلى بيانات الطلبات لمعرفة حالة الطلب رقم 1002.",
+  "model": "gpt-6.3-astra",
+  "inputTokens": 115,
+  "outputTokens": 50,
+  "totalTokens": 165
+}
+المفروض تعتبر الإجابة دي نجاحًا في المرحلة الحالية.
+ليه؟
+لأن الموديل معندوش وصول لبيانات الأوردر، والتعليمات بتطلب منه عدم اختلاق معلومات.
+لكن التعليمات وحدها مبتضمنش منع الـ Hallucination بنسبة 100%، وهنعالج ده تدريجيًا باستخدام Tools وValidation وEvaluations.
+
+15. Third Test — اكتشاف مشكلة الـ Memory
+ابعت الرسالة الأولى.
+{
+  "message": "اسمي أحمد ورقم الأوردر بتاعي 1002"
+}
+
+بعدها ابعت Request جديدة.
+{
+  "message": "هو اسمي إيه ورقم الأوردر بتاعي كام؟"
+}
+
+الموديل غالبًا مش هيعرف الإجابة.
+
+ليه؟
+
+لأننا في كل Request بنبعت:
+input = message
+
+وبس.
+
+مبنبعتش أي Conversation History، ومبنربطش الـ Request الجديدة بسابقتها.
+
+وده هيفتح لنا موضوع مهم جدًا بعدين، وهو Conversation Memory وContext Management.
