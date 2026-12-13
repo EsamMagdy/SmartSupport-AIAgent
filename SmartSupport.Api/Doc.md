@@ -71,3 +71,21 @@ Step 4 — Configure OpenAI
   },
   "AllowedHosts": "*"
 }
+
+--------------------------------------------------------
+Step 5 — Store API Key Securely
+بما إن الـ API Key تعتبر Secret، مش هنحطها في appsettings.json.
+
+هنستخدم User Secrets أثناء Development.
+dotnet user-secrets init
+
+بعدها:
+dotnet user-secrets set "OpenAI:ApiKey" "YOUR_API_KEY"
+
+استبدل YOUR_API_KEY بالمفتاح الخاص بيك على جهازك فقط.
+
+متبعتليش المفتاح هنا، ومتعملوش Commit على GitHub.
+
+---------------------------------------------------------
+
+Step 6 — Create OpenAIOptions.cs
