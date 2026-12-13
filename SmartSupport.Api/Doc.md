@@ -89,3 +89,5 @@ dotnet user-secrets set "OpenAI:ApiKey" "YOUR_API_KEY"
 ---------------------------------------------------------
 
 Step 6 — Create OpenAIOptions.cs
+
+Step 7 — Create ChatRequest.cs & ChatResponse.cs in Contracts folder 
