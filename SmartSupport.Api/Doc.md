@@ -95,3 +95,5 @@ Step 7 — Create ChatRequest.cs & ChatResponse.cs in Contracts folder
 Step 8 — Create Service Interface
 
 Step 9 — Create  OpenAI Service Interface & Implement OpenAI Service
+
+Step 10 — Configure Dependency Injection in Program.cs
