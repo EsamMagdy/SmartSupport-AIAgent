@@ -1,6 +1,10 @@
-﻿namespace SmartSupport.Api.Services
+﻿using SmartSupport.Api.Contracts;
+
+namespace SmartSupport.Api.Services;
+
+public interface IOpenAIService
 {
-    public class IOpenAIService
-    {
-    }
+    Task<ChatResponse> SendAsync(
+        string message,
+        CancellationToken cancellationToken);
 }
