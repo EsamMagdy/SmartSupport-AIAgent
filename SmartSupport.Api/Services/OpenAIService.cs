@@ -107,7 +107,7 @@ public sealed class OpenAIService : IOpenAIService
         //  - model: اسم الموديل اللي استخدمه للرد   
         //  - output: مصفوفة من العناصر اللي الموديل ولدها, كل عنصر ممكن يكون رسالة أو صورة أو غيره,can be Reasoning Items or Messages or Function Calls.
         //  - usage: معلومات عن عدد الرموز اللي استخدمها الموديل في الرد, زي input_tokens, output_tokens, total_tokens
-                await using var stream =
+        await using var stream =
             await response.Content.ReadAsStreamAsync(
                 cancellationToken);
 

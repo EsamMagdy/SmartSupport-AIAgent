@@ -1,44 +1,48 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SmartSupport.Api.AI.Models;
+using SmartSupport.Api.AI.Routing;
 using SmartSupport.Api.Contracts;
-using SmartSupport.Api.Services;
 
 namespace SmartSupport.Api.Controllers;
 
 [ApiController]
 [Route("api/chat")]
-public sealed class ChatController(IOpenAIService openAIService) : ControllerBase
+public sealed class ChatController : ControllerBase
 {
-    [HttpPost]
-    public async Task<ActionResult<ChatResponse>> Send(
+    private readonly IAIProviderFactory _factory;
+
+    public ChatController(IAIProviderFactory factory)
+    {
+        _factory = factory;
+    }
+
+    [HttpPost("{provider}")]
+    public async Task<IActionResult> Chat(
+        AIProviderType provider,
         [FromBody] ChatRequest request,
         CancellationToken cancellationToken)
     {
-        try
+        if (!Enum.IsDefined(provider))
         {
-            var response = await openAIService.SendAsync(
-                request.Message,
-                cancellationToken);
+            return BadRequest("Invalid AI provider.");
+        }
 
-            return Ok(response);
-        }
-        catch (HttpRequestException)
-        {
-            return Problem(
-                title: "AI provider request failed.",
-                statusCode: StatusCodes.Status502BadGateway);
-        }
-        catch (InvalidDataException)
-        {
-            return Problem(
-                title: "Invalid AI provider response.",
-                statusCode: StatusCodes.Status502BadGateway);
-        }
-        catch (OperationCanceledException)
-            when (!cancellationToken.IsCancellationRequested)
-        {
-            return Problem(
-                title: "AI provider timeout.",
-                statusCode: StatusCodes.Status504GatewayTimeout);
-        }
+        var aiProvider = _factory.GetProvider(provider);
+
+        var response = await aiProvider.SendAsync(
+            new AIRequest(request.Message),
+            cancellationToken);
+
+        return Ok(response);
+    }
+
+    [HttpGet("providers")]
+    public IActionResult GetProviders()
+    {
+        var providers = _factory
+            .GetAvailableProviders()
+            .Select(provider => provider.ToString());
+
+        return Ok(providers);
     }
 }
